@@ -1,0 +1,68 @@
+﻿@using mvcProject.Dtos
+@model UserMasterDto
+@{
+    ViewData["Title"] = "Login";
+}
+
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <div>
+        <p class="text-danger text-center">
+            @ViewBag.ErrorMessage
+        </p>
+    </div>
+}
+
+@if (ViewBag.SucessMessage != null)
+{
+    <div>
+        <p class="text-success  text-center">
+            @ViewBag.SucessMessage
+        </p>
+    </div>
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow p-4" style="width: 400px;">
+
+        <h2 class="text-center mb-4">Login</h2>
+
+        <form method="post" asp-action="LoginUser" asp-controller="Auth">
+
+            <!-- Email Field -->
+            <div class="mb-3">
+                <label class="form-label">Email Id</label>
+                <input type="email"
+                       class="form-control"
+                       name="Email"
+                       asp-for="Email"
+                       placeholder="Enter your email" />
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password"
+                       class="form-control"
+                       name="Password"
+                       asp-for="Password"
+                       placeholder="Enter your password" />
+            </div>
+
+            <!-- Login Button -->
+            <div class="d-grid">
+                <input type="submit" class="btn btn-primary" value="Login" />
+
+            </div>
+
+            <!-- Register Link -->
+            <div class="text-center mt-3">
+                <span>If you don't have account please </span>
+                <a asp-action="Register" asp-controller="Auth">Register</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>

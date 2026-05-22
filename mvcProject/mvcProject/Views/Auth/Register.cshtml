@@ -1,0 +1,84 @@
+﻿@using mvcProject.Dtos
+@model UserMasterDto
+@{
+    ViewData["Title"] = "Registration";
+}
+@if (ViewBag.ErrorMessage != null)
+{
+    <div>
+        <p class="text-danger text-center">
+            @ViewBag.ErrorMessage
+        </p>
+    </div>
+}
+@if (ViewBag.SucessMessage != null)
+{
+    <div>
+        <p class="text-success  text-center">
+            @ViewBag.SucessMessage
+        </p>
+    </div>
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+
+    <div class="card shadow p-4" style="width: 450px;">
+
+        <h2 class="text-center mb-4">User Registration</h2>
+
+        <form asp-action="CreateUser" asp-controller="Auth" method="post">
+
+            <!-- User Name -->
+            <div class="mb-3">
+                <label for="UserName" class="form-label">User Name</label>
+                <input type="text"
+                       class="form-control"
+                       id="UserName"
+                       name="UserName"
+                       asp-for="UserName"
+                       placeholder="Enter user name"
+                       required />
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="EmailId" class="form-label">Email ID</label>
+                <input type="email"
+                       class="form-control"
+                       id="EmailId"
+                       name="Email"
+                       asp-for="Email"
+                       placeholder="Enter email"
+                       required />
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                <label for="Password" class="form-label">Password</label>
+                <input type="password"
+                       class="form-control"
+                       id="Password"
+                       name="Password"
+                       asp-for="Password"
+                       placeholder="Enter password"
+                       required />
+            </div>
+
+            <!-- Register Button -->
+            <div class="d-grid mb-3">
+                <input type="submit" class="btn btn-success" value="Register" />
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center">
+                <span>Already registered?</span>
+                <a asp-action="Login" asp-controller="Auth">
+                    Please Login
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,56 @@
+## create new project with asp.net project(model-view-controler)
+
+## we need some package:
+1. Microsoft.EntityFrameworkCore: it is like a orm(object relational mapping(map relation in database table help of C# objects)) which is help to perform curd operation through c# in database.
+used:
+ORM (Object Relational Mapping)
+Database connection
+CRUD operations using C#
+LINQ queries
+
+2. Microsoft.EntityFrameworkCore.Design: Migration & design-time support
+Migrations
+Scaffolding
+Database generation
+EF CLI commands
+
+3.Microsoft.EntityFrameworkCore.SqlServer: SQL Server connectivity
+Allows EF Core to connect with SQL Server database.
+
+4.Microsoft.EntityFrameworkCore.Tool:EF commands & migration tools
+Used for running EF Core commands in:
+
+Package Manager Console
+CLI
+
+Helps manage:
+Migrations
+Database updates
+Scaffolding
+
+appsetting.json: connection string
+ "connectionString": {
+    "default": "Server=ARJUNEGI;Databas=:MYMVCPROJDB;Trusted_Connection=True;TrustServerCertficate=True"
+  }
+
+##Dependency Injection: help of DI We are remove tight cupuling
+
+##constructor:
+1. gernal constructur:
+  public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions options) : base(options){}
+    }
+2. primary constructur: A Primary Constructor in C# allows constructor parameters to be declared directly in the class or record declaration,
+reducing boilerplate code(Repeated code that we write again and again in many files, even though its logic is almost the same.) and improving readability.
+ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+    {
+    }
+    ##===========================================##
+    when i return view after some curd operation such as create,delete,update so its give a page not change our url. url is same 
+    while when we use redirectToAction("Login") so our url and page changed.
+
+    ##=============================================state management============================############
+    tempdata:
+    viewdata:
+    viewbag: when we send data from controller to view and mostly used for string related 
